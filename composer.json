@@ -1,19 +1,41 @@
 {
     "name": "codebulous/sonoroso-core",
-    "description": "A simple PHP core framework",
+    "description": "A simple PHP framework",
+    "keywords": ["framework", "php", "php-framework", "php-mvc-framework", "mvc-framework", "sonoroso", "sonoroso-core"],
     "type": "library",
     "license": "MIT",
+    "readme": "",
+    "time": "2023-09-29",
+    "support": {
+        "issues": "https://github.com/codebulous/SonorosoCore/issues",
+        "source": "https://github.com/codebulous/SonorosoCore",
+        "wiki": "https://github.com/codebulous/SonorosoCore/wiki"
+    },
     "autoload": {
         "psr-4": {
-            "Codebulous\\SonorosoCore\\": "src/"
+            "Codebulous\\SonorosoCore\\": "src/Sonoroso"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Codebulous\\SonorosoCore\\": "tests/"
         }
     },
     "authors": [
         {
             "name": "Codebulous",
-            "email": "codebulous@gmail.com"
+            "email": "codebulous@gmail.com",
+            "role": "Developer"
         }
     ],
     "minimum-stability": "alpha",
-    "require": {}
+    "require": {
+        "php": "^8.0",
+        "ext-mbstring": "*",
+        "ext-iconv": "*",
+        "ext-pdo": "*",
+        "ext-json": "*",
+        "ext-curl": "*",
+        "ext-simplexml": "*"
+    }
 }
