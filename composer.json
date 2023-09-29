@@ -1,0 +1,19 @@
+{
+    "name": "codebulous/sonoroso-core",
+    "description": "A simple PHP core framework",
+    "type": "library",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Codebulous\\SonorosoCore\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Codebulous",
+            "email": "codebulous@gmail.com"
+        }
+    ],
+    "minimum-stability": "alpha",
+    "require": {}
+}
