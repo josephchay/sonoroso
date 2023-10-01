@@ -2,11 +2,11 @@
 
 namespace Codebulous\SonorosoCore\DatabaseConnection;
 
-use Codebulous\SonorosoCore\DatabaseConnection\DatabaseInterface;
+use Codebulous\SonorosoCore\DatabaseConnection\DatabaseConnectionInterface;
 use Codebulous\SonorosoCore\DatabaseConnection\Exception\DatabaseConnectionException;
 use PDO;
 
-class DatabaseConnection implements DatabaseInterface
+class DatabaseConnection implements DatabaseConnectionInterface
 {
     /**
      * @var PDO
@@ -40,7 +40,7 @@ class DatabaseConnection implements DatabaseInterface
                 $this->credentials['password'],
                 $params,
             );
-        } catch (\PDOException $exception) {
+        } catch (\Exception $exception) {
             throw new DatabaseConnectionException($exception->getMessage(), (int)$exception->getCode());
         }
 
@@ -54,5 +54,4 @@ class DatabaseConnection implements DatabaseInterface
     {
         $this->dbh = null;
     }
-
 }
