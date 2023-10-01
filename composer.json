@@ -18,7 +18,7 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "Codebulous\\SonorosoCore\\": "tests/"
+            "Codebulous\\SonorosoCore\\Tests\\": "tests/"
         }
     },
     "authors": [
