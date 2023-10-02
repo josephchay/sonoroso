@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Codebulous\SonorosoCore\RobustOrm\QueryBuilder;
+namespace Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder;
 
 interface QueryBuilderInterface
 {
@@ -13,6 +13,8 @@ interface QueryBuilderInterface
     public function update(): string|bool;
 
     public function delete(): string|bool;
+
+    public function search() : string|bool;
 
     public function raw(): string|bool;
 }

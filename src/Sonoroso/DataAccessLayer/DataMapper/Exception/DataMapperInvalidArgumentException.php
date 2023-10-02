@@ -1,6 +1,6 @@
 <?php
 
-namespace Codebulous\SonorosoCore\RobustOrm\DataMapper;
+namespace Codebulous\SonorosoCore\DataAccessLayer\DataMapper;
 
 class DataMapperInvalidArgumentException extends \InvalidArgumentException
 {

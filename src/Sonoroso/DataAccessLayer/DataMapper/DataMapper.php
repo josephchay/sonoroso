@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Codebulous\SonorosoCore\RobustOrm\DataMapper;
+namespace Codebulous\SonorosoCore\DataAccessLayer\DataMapper;
 
 use Codebulous\SonorosoCore\DatabaseConnection\DatabaseConnectionInterface;
-use Codebulous\SonorosoCore\RobustOrm\DataMapper\DataMapperInterface;
-use Codebulous\SonorosoCore\RobustOrm\DataMapper\Exception\DataMapperException;
+use Codebulous\SonorosoCore\DataAccessLayer\DataMapper\DataMapperInterface;
+use Codebulous\SonorosoCore\DataAccessLayer\DataMapper\Exception\DataMapperException;
 
 class DataMapper implements DataMapperInterface
 {
@@ -19,7 +19,7 @@ class DataMapper implements DataMapperInterface
 
     /**
      * @param string $sqlQuery
-     * @return \Codebulous\SonorosoCore\RobustOrm\DataMapper\DataMapperInterface|bool
+     * @return \Codebulous\SonorosoCore\DataAccessLayer\DataMapper\DataMapperInterface|bool
      */
     public function prepare(string $sqlQuery): DataMapperInterface|bool
     {
@@ -80,10 +80,7 @@ class DataMapper implements DataMapperInterface
     }
 
     /**
-     * @param array $fields
-     * @param bool $isSearch
-     * @return $this
-     * @throws DataMapperException
+     * @inheritDoc
      */
     public function bindParams(array $fields, bool $isSearch = false): DataMapper
     {
@@ -93,7 +90,7 @@ class DataMapper implements DataMapperInterface
     }
 
     /**
-     * @return int
+     * @inheritDoc
      */
     public function count(): int
     {
@@ -101,11 +98,11 @@ class DataMapper implements DataMapperInterface
     }
 
     /**
-     * @return void
+     * @inheritDoc
      */
-    public function execute(): void
+    public function execute(): bool
     {
-        $this->stmt->execute();
+        return $this->stmt->execute();
     }
 
     /**

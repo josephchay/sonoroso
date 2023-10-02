@@ -1,9 +1,9 @@
 <?php
 
-namespace Codebulous\SonorosoCore\RobustOrm\QueryBuilder;
+namespace Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder;
 
-use Codebulous\SonorosoCore\RobustOrm\QueryBuilder\QueryBuilderInterface;
-use Codebulous\SonorosoCore\RobustOrm\QueryBuilder\QueryBuilderInvalidArgumentException;
+use Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder\QueryBuilderInterface;
+use Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder\QueryBuilderInvalidArgumentException;
 
 class QueryBuilder implements QueryBuilderInterface
 {
@@ -96,7 +96,7 @@ class QueryBuilder implements QueryBuilderInterface
             return false;
         }
 
-        if (!is_array($this->key['fields']) && count($this->key['fields']) <= 0) {
+        if (!is_array($this->key['fields']) || count($this->key['fields']) <= 0) {
             return false;
         }
 
@@ -121,7 +121,7 @@ class QueryBuilder implements QueryBuilderInterface
         return $this->query;
     }
 
-    public function delete(): string
+    public function delete(): string|bool
     {
         if (!$this->isValidQueryType('delete')) {
             return false;
@@ -138,6 +138,33 @@ class QueryBuilder implements QueryBuilderInterface
                 $this->query = "DELETE FROM {$this->key['table']} WHERE {$index[0]} = :{$index[0]}";
             }
         }
+
+        return $this->query;
+    }
+
+    public function search() : string|bool
+    {
+        if (!$this->isValidQueryType('search')) {
+            return false;
+        }
+
+        if (!is_array($this->key['selectors']) || $this->key['selectors'] == '') {
+            return false;
+        }
+
+        $this->query = "SELECT * FROM {$this->key['table']} WHERE ";
+        if ($this->has('selectors')) {
+            $values = [];
+            foreach ($this->key['selectors'] as $selector) {
+                $values[] = $selector . " LIKE " . "{$selector}";
+            }
+            if (count($this->key['selectors']) >= 1) {
+                $this->query .= implode(" OR ", $values);
+            }
+        }
+
+        //$this->sqlQuery .= $this->orderByQuery();
+        //$this->sqlQuery .= $this->queryOffset();
 
         return $this->query;
     }

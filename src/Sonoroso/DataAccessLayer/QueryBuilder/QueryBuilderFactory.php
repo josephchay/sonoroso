@@ -2,32 +2,35 @@
 
 declare(strict_types=1);
 
-namespace Codebulous\SonorosoCore\RobustOrm\QueryBuilder;
+namespace Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder;
 
-use Codebulous\SonorosoCore\RobustOrm\QueryBuilder\Exception\QueryBuilderException;
-use Codebulous\SonorosoCore\RobustOrm\QueryBuilder\QueryBuilder;
-use Codebulous\SonorosoCore\RobustOrm\QueryBuilder\QueryBuilderInterface;
+use Codebulous\SonorosoCore\Base\AbstractBaseFactory;
+use Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder\Exception\QueryBuilderException;
+use Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder\QueryBuilder;
+use Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder\QueryBuilderInterface;
 
-class QueryBuilderFactory
+class QueryBuilderFactory extends AbstractBaseFactory
 {
-    public function __construct()
-    {
-
-    }
-
     /**
-     * @param string $queryBuilderStr
-     * @return \Codebulous\SonorosoCore\RobustOrm\QueryBuilder\QueryBuilderInterface
+     * @inheritDoc
+     *
+     * @return QueryBuilderInterface|QueryBuilderInterface[]
      * @throws QueryBuilderException
      */
-    public function create(string $queryBuilderStr): QueryBuilderInterface
+    public function create(): QueryBuilderInterface|array
     {
-        $queryBuilderObj = new $queryBuilderStr();
+        $instances = [];
 
-        if (!$queryBuilderStr instanceof  QueryBuilderInterface) {
-            throw new QueryBuilderException("Invalid database connection object. Argument for `\$queryBuilderStr`: $queryBuilderStr");
+        for ($i = 0; $i < $this->times; $i++) {
+            $queryBuilderObject = new $this->dependencies['queryBuilderClass']();
+
+            if (!$queryBuilderObject instanceof QueryBuilderInterface) {
+                throw new QueryBuilderException("Invalid query builder object.");
+            }
+
+            $instances[] = $queryBuilderObject;
         }
 
-        return $queryBuilderObj;
+        return $this->times === 1 ? $instances[0] : $instances;
     }
 }

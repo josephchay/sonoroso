@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Codebulous\SonorosoCore\RobustOrm\DataMapper;
+namespace Codebulous\SonorosoCore\DataAccessLayer\DataMapper;
 
-use Codebulous\SonorosoCore\RobustOrm\DataMapper\DataMapperInvalidArgumentException;
+use Codebulous\SonorosoCore\DataAccessLayer\DataMapper\DataMapperInvalidArgumentException;
 
 class DataMapperEnvironmentConfiguration
 {

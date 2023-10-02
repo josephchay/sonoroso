@@ -1,36 +1,35 @@
 <?php
 
-namespace Codebulous\SonorosoCore\RobustOrm\DataMapper;
+namespace Codebulous\SonorosoCore\DataAccessLayer\DataMapper;
 
+use Codebulous\SonorosoCore\Base\AbstractBaseFactory;
 use Codebulous\SonorosoCore\DatabaseConnection\DatabaseConnectionInterface;
-use Codebulous\SonorosoCore\RobustOrm\DataMapper\Exception\DataMapperException;
+use Codebulous\SonorosoCore\DataAccessLayer\DataMapper\Exception\DataMapperException;
 
-class DataMapperFactory
+class DataMapperFactory extends AbstractBaseFactory
 {
-    /**
-     * Class constructor
-     */
-    public function __construct()
-    {
-    }
 
     /**
-     * Creates an object for `DataMapper` class and inject its required dependency.
+     * @inheritDoc
      *
-     * @param string $dbConnStr
-     * @param string $dataMapperEnvConfig
-     * @return DataMapperInterface
+     * @return DataMapperInterface|DataMapperInterface[]
      * @throws DataMapperException
      */
-    public function create(string $dbConnStr, string $dataMapperEnvConfig): DataMapperInterface
+    public function create(): DataMapperInterface|array
     {
-        $credentials = (new $dataMapperEnvConfig([]))->getDbCredentials('mysql');
+        $instances = [];
 
-        $dbConnObj = new $dbConnStr($credentials);
-        if (!$dbConnObj instanceof DatabaseConnectionInterface) {
-            throw new DataMapperException("Invalid database connection object. Argument for `\$dbConnStr`: $dbConnStr");
+        for ($i = 0; $i < $this->times; $i++) {
+            $credentials = (new $this->dependencies['dataMapperEnvironmentConfigurationClass']([]))->getDbCredentials('mysql');
+
+            $databaseConnectionObject = new $this->dependencies['databaseConnectionClass']($credentials);
+            if (!$databaseConnectionObject instanceof DatabaseConnectionInterface) {
+                throw new DataMapperException("Invalid database connection object.");
+            }
+
+            $instances[] = new DataMapper($databaseConnectionObject);
         }
 
-        return new DataMapper($dbConnObj);
+        return $this->times === 1 ? $instances[0] : $instances;
     }
 }

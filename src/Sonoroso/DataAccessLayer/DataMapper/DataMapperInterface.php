@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Codebulous\SonorosoCore\RobustOrm\DataMapper;
+namespace Codebulous\SonorosoCore\DataAccessLayer\DataMapper;
 
 interface DataMapperInterface
 {
@@ -46,11 +46,11 @@ interface DataMapperInterface
     public function count(): int;
 
     /**
-     * Execute the prepared statement
+     * Execute the prepared statement and returns
      *
-     * @return void
+     * @return bool
      */
-    public function execute(): void;
+    public function execute(): bool;
 
     /**
      * Outputs an array of PHP stdClass objects of the row(s) from the database table.
