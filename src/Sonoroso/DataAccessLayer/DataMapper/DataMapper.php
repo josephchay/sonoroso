@@ -149,4 +149,20 @@ class DataMapper implements DataMapperInterface
             throw $throwable;
         }
     }
+
+    public function buildParams(array $conditions = [], array $params = [])
+    {
+        return (!empty($params) || !empty($conditions)) ? array_merge($conditions, $params) : $params;
+    }
+
+    public function persist(string $query, array $parameters)
+    {
+        try {
+            return $this->prepare($query)
+                        ->bindParams($parameters)
+                        ->execute();
+        } catch (\Throwable $throwable) {
+            throw $throwable;
+        }
+    }
 }
