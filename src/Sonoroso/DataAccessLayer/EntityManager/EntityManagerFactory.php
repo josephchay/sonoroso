@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 namespace Codebulous\SonorosoCore\DataAccessLayer\EntityManager;
 
-use Codebulous\SonorosoCore\Base\AbstractBaseFactory;
-use Codebulous\SonorosoCore\DataAccessLayer\EntityManager\EntityManagerInterface;
+use Codebulous\SonorosoCore\Base\Factory\AbstractBaseFactory;
 use Codebulous\SonorosoCore\DataAccessLayer\EntityManager\Exception\CrudException;
 
 class EntityManagerFactory extends AbstractBaseFactory
