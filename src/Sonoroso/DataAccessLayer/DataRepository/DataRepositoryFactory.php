@@ -4,8 +4,7 @@ declare(strict_types=1);
 
 namespace Codebulous\SonorosoCore\DataAccessLayer\DataRepository;
 
-use Codebulous\SonorosoCore\Base\AbstractBaseFactory;
-use Codebulous\SonorosoCore\DataAccessLayer\DataRepository\DataRepositoryInterface;
+use Codebulous\SonorosoCore\Base\Factory\AbstractBaseFactory;
 use Codebulous\SonorosoCore\DataAccessLayer\DataRepository\Exception\DataRepositoryException;
 
 class DataRepositoryFactory extends AbstractBaseFactory

@@ -4,10 +4,8 @@ declare(strict_types=1);
 
 namespace Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder;
 
-use Codebulous\SonorosoCore\Base\AbstractBaseFactory;
+use Codebulous\SonorosoCore\Base\Factory\AbstractBaseFactory;
 use Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder\Exception\QueryBuilderException;
-use Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder\QueryBuilder;
-use Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder\QueryBuilderInterface;
 
 class QueryBuilderFactory extends AbstractBaseFactory
 {
