@@ -2,9 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Codebulous\SonorosoCore\Base;
-
-use Codebulous\SonorosoCore\Base\BaseFactoryInterface;
+namespace Codebulous\SonorosoCore\Base\Factory;
 
 abstract class AbstractBaseFactory implements BaseFactoryInterface
 {
