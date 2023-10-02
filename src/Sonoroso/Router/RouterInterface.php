@@ -18,7 +18,7 @@ interface RouterInterface
      */
     public function add(
         string $route,
-        array $params,
+        array $params = [],
     ): void;
 
     /**

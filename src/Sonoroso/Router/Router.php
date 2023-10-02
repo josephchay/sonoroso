@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Codebulous\SonorosoCore\Router;
 
 use Codebulous\SonorosoCore\Router\RouterInterface;
+use Codebulous\SonorosoCore\Router\Exception\RouterException;
+use Codebulous\SonorosoCore\Router\Exception\RouterBadMethodCallException;
 use Codebulous\SonorosoCore\Utility\Str;
 
 /**
@@ -38,7 +40,7 @@ class Router implements RouterInterface
      * @param array $params
      * @return void
      */
-    public function add(string $route, array $params): void
+    public function add(string $route, array $params = []): void
     {
         $this->routes[$route] = $params;
     }
@@ -62,13 +64,13 @@ class Router implements RouterInterface
                 if (\is_callable([$controllerObject, $actionString])) {
                     $controllerObject->$actionString();
                 } else {
-                    throw new \Exception();
+                    throw new RouterBadMethodCallException();
                 }
             } else {
-                throw new \Exception();
+                throw new RouterException();
             }
         } else {
-            throw new \Exception();
+            throw new RouterException();
         }
     }
 
