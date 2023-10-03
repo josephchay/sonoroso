@@ -1,0 +1,11 @@
+session_name: 'sonoroso'
+lifetime: '0'
+path: '/'
+domain: ''
+secure: false
+httponly: true
+samesite: lax
+gc_maxlifetime: '1800'
+gc_probability: '1000'
+gc_divisor: '100'
+use_cookies: '1'
