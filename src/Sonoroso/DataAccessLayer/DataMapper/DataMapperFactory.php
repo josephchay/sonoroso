@@ -2,13 +2,12 @@
 
 namespace Codebulous\SonorosoCore\DataAccessLayer\DataMapper;
 
-use Codebulous\SonorosoCore\Base\Factory\AbstractBaseFactory;
+use Codebulous\SonorosoCore\Base\Factory\BaseAbstractFactory;
 use Codebulous\SonorosoCore\DataAccessLayer\DataMapper\Exception\DataMapperException;
-use Codebulous\SonorosoCore\DatabaseConnection\DatabaseConnectionInterface;
+use Codebulous\SonorosoCore\Database\Connection\DatabaseConnectionInterface;
 
-class DataMapperFactory extends AbstractBaseFactory
+class DataMapperFactory extends BaseAbstractFactory
 {
-
     /**
      * @inheritDoc
      *

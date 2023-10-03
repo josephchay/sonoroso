@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder;
 
-use Codebulous\SonorosoCore\Base\Factory\AbstractBaseFactory;
+use Codebulous\SonorosoCore\Base\Factory\BaseAbstractFactory;
 use Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder\Exception\QueryBuilderException;
 
 class QueryBuilderFactory extends AbstractBaseFactory

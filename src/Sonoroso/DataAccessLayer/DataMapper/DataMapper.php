@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Codebulous\SonorosoCore\DataAccessLayer\DataMapper;
 
-use Codebulous\SonorosoCore\DatabaseConnection\DatabaseConnectionInterface;
+use Codebulous\SonorosoCore\Database\Connection\DatabaseConnectionInterface;
 use Codebulous\SonorosoCore\DataAccessLayer\DataMapper\DataMapperInterface;
 use Codebulous\SonorosoCore\DataAccessLayer\DataMapper\Exception\DataMapperException;
 
