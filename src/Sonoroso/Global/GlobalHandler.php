@@ -2,12 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Codebulous\SonorosoCore\Global;
+namespace SonorosoCore\Global;
 
+<<<<<<< Updated upstream
 use Codebulous\SonorosoCore\Global\Exception\GlobalHandlerException;
-use Codebulous\SonorosoCore\Global\GlobalHandlerable;
+use Codebulous\SonorosoCore\Global\GlobalHandlerInterface;
+=======
+use SonorosoCore\Global\Exception\GlobalHandlerException;
+use SonorosoCore\Global\GlobalHandlerInterface;
+>>>>>>> Stashed changes
 
-class GlobalHandler implements GlobalHandlerable
+class GlobalHandler implements GlobalHandlerInterface
 {
     /**
      * @inheritDoc

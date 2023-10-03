@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Codebulous\SonorosoCore\Base\Controller;
+namespace SonorosoCore\Base\Controller;
 
-use Codebulous\SonorosoCore\Base\Exception\BaseLogicException;
-use Codebulous\SonorosoCore\Base\View\BaseView;
+use SonorosoCore\Base\Exception\BaseLogicException;
+use SonorosoCore\Base\View\BaseView;
 
 class BaseController
 {

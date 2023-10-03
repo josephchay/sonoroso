@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Codebulous\SonorosoCore\Yaml;
+namespace SonorosoCore\Yaml;
 
-use Codebulous\SonorosoCore\Base\Exception\BaseException;
+use SonorosoCore\Base\Exception\BaseException;
 use Symfony\Component\Yaml\Yaml;
 
 class YamlHandler

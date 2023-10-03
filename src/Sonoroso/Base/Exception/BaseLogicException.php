@@ -1,6 +1,6 @@
 <?php
 
-namespace Codebulous\SonorosoCore\Base\Exception;
+namespace SonorosoCore\Base\Exception;
 
 class BaseLogicException extends \LogicException
 {

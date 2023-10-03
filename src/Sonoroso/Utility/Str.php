@@ -1,6 +1,6 @@
 <?php
 
-namespace Codebulous\SonorosoCore\Utility;
+namespace SonorosoCore\Utility;
 
 class Str
 {

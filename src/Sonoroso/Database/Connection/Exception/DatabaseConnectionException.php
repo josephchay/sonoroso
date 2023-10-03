@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Codebulous\SonorosoCore\Database\Connection\Exception;
+namespace SonorosoCore\Database\Connection\Exception;
 
 use Throwable;
 

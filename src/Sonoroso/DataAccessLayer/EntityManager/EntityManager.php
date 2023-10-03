@@ -2,14 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Codebulous\SonorosoCore\DataAccessLayer\EntityManager;
+namespace SonorosoCore\DataAccessLayer\EntityManager;
 
-use Codebulous\SonorosoCore\DataAccessLayer\EntityManager\EntityManagerable;
-use Codebulous\SonorosoCore\DataAccessLayer\EntityManager\Crudable;
+<<<<<<< Updated upstream
+use Codebulous\SonorosoCore\DataAccessLayer\EntityManager\EntityManagerInterface;
+use Codebulous\SonorosoCore\DataAccessLayer\EntityManager\CrudInterface;
+=======
+use SonorosoCore\DataAccessLayer\EntityManager\EntityManagerInterface;
+use SonorosoCore\DataAccessLayer\EntityManager\CrudInterface;
+>>>>>>> Stashed changes
 
-class EntityManager implements EntityManagerable
+class EntityManager implements EntityManagerInterface
 {
-    public function __construct(protected Crudable $crud)
+    public function __construct(protected CrudInterface $crud)
     {
 
     }

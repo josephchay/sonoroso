@@ -1,6 +1,6 @@
 <?php
 
-namespace Codebulous\SonorosoCore\Router\Exception;
+namespace SonorosoCore\Router\Exception;
 
 class RouterBadMethodCallException extends \BadMethodCallException
 {

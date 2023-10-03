@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Codebulous\SonorosoCore\Http;
+namespace SonorosoCore\Http;
 
 use Symfony\Component\HttpFoundation\Response;
 

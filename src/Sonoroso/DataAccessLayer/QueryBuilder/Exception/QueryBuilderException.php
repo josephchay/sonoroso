@@ -1,6 +1,6 @@
 <?php
 
-namespace Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder\Exception;
+namespace SonorosoCore\DataAccessLayer\QueryBuilder\Exception;
 
 class QueryBuilderException extends \Exception
 {

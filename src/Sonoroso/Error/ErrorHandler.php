@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Codebulous\SonorosoCore\Error;
+namespace SonorosoCore\Error;
 
 class ErrorHandler
 {

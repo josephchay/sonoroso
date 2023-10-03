@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Codebulous\SonorosoCore\DataAccessLayer\DataMapper;
+namespace SonorosoCore\DataAccessLayer\Mapper;
 
-use Codebulous\SonorosoCore\DataAccessLayer\DataMapper\DataMapperInvalidArgumentException;
+use SonorosoCore\DataAccessLayer\Mapper\MapperInvalidArgumentException;
 
-class DataMapperEnvironmentConfiguration
+class MapperEnvironmentConfiguration
 {
     /**
      * Class constructor
@@ -45,11 +45,11 @@ class DataMapperEnvironmentConfiguration
     private function isValidCredentials(string $driver): void
     {
         if (empty($driver)) {
-            throw new DataMapperInvalidArgumentException('Argument is empty');
+            throw new MapperInvalidArgumentException('Argument is empty');
         }
 
         if (!in_array($driver, array_keys($this->credentials[$driver]))) {
-            throw new DataMapperInvalidArgumentException("Invalid or unsupported driver. Argument given: $driver");
+            throw new MapperInvalidArgumentException("Invalid or unsupported driver. Argument given: $driver");
         }
     }
 }

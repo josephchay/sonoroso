@@ -2,17 +2,24 @@
 
 declare(strict_types=1);
 
-namespace Codebulous\SonorosoCore\Router;
+namespace SonorosoCore\Router;
 
-use Codebulous\SonorosoCore\Router\Routerable;
+<<<<<<< Updated upstream
+use Codebulous\SonorosoCore\Router\RouterInterface;
 use Codebulous\SonorosoCore\Router\Exception\RouterException;
 use Codebulous\SonorosoCore\Router\Exception\RouterBadMethodCallException;
 use Codebulous\SonorosoCore\Utility\Str;
+=======
+use SonorosoCore\Router\RouterInterface;
+use SonorosoCore\Router\Exception\RouterException;
+use SonorosoCore\Router\Exception\RouterBadMethodCallException;
+use SonorosoCore\Utility\Str;
+>>>>>>> Stashed changes
 
 /**
  *
  */
-class Router implements Routerable
+class Router implements RouterInterface
 {
     /**
      * Array of route from the routing table

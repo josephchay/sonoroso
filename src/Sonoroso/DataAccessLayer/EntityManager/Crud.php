@@ -2,20 +2,26 @@
 
 declare(strict_types=1);
 
-namespace Codebulous\SonorosoCore\DataAccessLayer\EntityManager;
+namespace SonorosoCore\DataAccessLayer\EntityManager;
 
-use Codebulous\SonorosoCore\DataAccessLayer\EntityManager\Crudable;
+<<<<<<< Updated upstream
+use Codebulous\SonorosoCore\DataAccessLayer\EntityManager\CrudInterface;
 use Codebulous\SonorosoCore\DataAccessLayer\DataMapper\DataMapper;
 use Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder\QueryBuilder;
+=======
+use SonorosoCore\DataAccessLayer\EntityManager\CrudInterface;
+use SonorosoCore\DataAccessLayer\Mapper\Mapper;
+use SonorosoCore\DataAccessLayer\QueryBuilder\QueryBuilder;
+>>>>>>> Stashed changes
 
-class Crud implements Crudable
+class Crud implements CrudInterface
 {
     public function __construct(
-        protected DataMapper $dataMapper,
+        protected Mapper       $dataMapper,
         protected QueryBuilder $queryBuilder,
-        protected string $tableName,
-        protected string $keyName,
-        protected array $options = [],
+        protected string       $tableName,
+        protected string       $keyName,
+        protected array        $options = [],
     )
     {
 

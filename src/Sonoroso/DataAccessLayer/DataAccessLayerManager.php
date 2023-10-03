@@ -2,8 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Codebulous\SonorosoCore\DataAccessLayer;
+namespace SonorosoCore\DataAccessLayer;
 
+<<<<<<< Updated upstream
 use Codebulous\SonorosoCore\DataAccessLayer\DataMapper\DataMapperEnvironmentConfiguration;
 use Codebulous\SonorosoCore\DataAccessLayer\DataMapper\DataMapperFactory;
 use Codebulous\SonorosoCore\DataAccessLayer\EntityManager\Crud;
@@ -12,24 +13,34 @@ use Codebulous\SonorosoCore\DataAccessLayer\EntityManager\EntityManagerable;
 use Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder\QueryBuilder;
 use Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder\QueryBuilderFactory;
 use Codebulous\SonorosoCore\DatabaseConnection\DatabaseConnection;
+=======
+use SonorosoCore\DataAccessLayer\Mapper\MapperEnvironmentConfiguration;
+use SonorosoCore\DataAccessLayer\Mapper\MapperFactory;
+use SonorosoCore\DataAccessLayer\EntityManager\Crud;
+use SonorosoCore\DataAccessLayer\EntityManager\EntityManagerFactory;
+use SonorosoCore\DataAccessLayer\EntityManager\EntityManagerInterface;
+use SonorosoCore\DataAccessLayer\QueryBuilder\QueryBuilder;
+use SonorosoCore\DataAccessLayer\QueryBuilder\QueryBuilderFactory;
+use SonorosoCore\DatabaseConnection\DatabaseConnection;
+>>>>>>> Stashed changes
 
 class DataAccessLayerManager
 {
     public function __construct(
-        protected DataMapperEnvironmentConfiguration $environmentConfiguration,
-        protected string $tableName,
-        protected string $keyName,
-        protected array $options = [],
+        protected MapperEnvironmentConfiguration $environmentConfiguration,
+        protected string                         $tableName,
+        protected string                         $keyName,
+        protected array                          $options = [],
     )
     {
     }
 
     public function initialize(): EntityManagerable
     {
-        $dataMapper = DataMapperFactory::new()
+        $dataMapper = MapperFactory::new()
                                         ->with([
                                             'databaseConnectionClass' => DatabaseConnection::class,
-                                            'dataMapperEnvironmentConfigurationClass' => DataMapperEnvironmentConfiguration::class,
+                                            'dataMapperEnvironmentConfigurationClass' => MapperEnvironmentConfiguration::class,
                                         ])
                                         ->create();
 

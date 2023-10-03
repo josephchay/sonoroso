@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder;
+namespace SonorosoCore\DataAccessLayer\QueryBuilder;
 
-use Codebulous\SonorosoCore\Base\Factory\BaseAbstractFactory;
-use Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder\Exception\QueryBuilderException;
+use SonorosoCore\Base\Factory\BaseAbstractFactory;
+use SonorosoCore\DataAccessLayer\QueryBuilder\Exception\QueryBuilderException;
 
 class QueryBuilderFactory extends BaseAbstractFactory
 {
