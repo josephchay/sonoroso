@@ -17,6 +17,10 @@ class QueryBuilderFactory extends AbstractBaseFactory
      */
     public function create(): QueryBuilderInterface|array
     {
+        if (!$this->ready()) {
+            throw new QueryBuilderException("The Dependencies property is empty.");
+        }
+
         $instances = [];
 
         for ($i = 0; $i < $this->times; $i++) {

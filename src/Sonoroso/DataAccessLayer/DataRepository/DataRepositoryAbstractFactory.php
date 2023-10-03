@@ -17,6 +17,10 @@ class DataRepositoryFactory extends AbstractBaseFactory
      */
     public function create(): DataRepositoryInterface|array
     {
+        if (!$this->ready()) {
+            throw new DataRepositoryException("The Dependencies property is empty.");
+        }
+
         $instances = [];
 
         for ($i = 0; $i < $this->times; $i++) {
