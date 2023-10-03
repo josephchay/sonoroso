@@ -17,12 +17,12 @@ class Session implements SessionInterface
         protected SessionStorageInterface $storage = null,
     )
     {
-        if ($this->isValidSessionKey($this->sessionName) === false) {
+        if ($this->isValidKey($this->sessionName) === false) {
             throw new SessionInvalidArgumentException("Invalid session name. Argument for \$sessionName: $this->sessionName");
         }
     }
 
-    private function isValidSessionKey(string $key): bool
+    private function isValidKey(string $key): bool
     {
         return preg_match(static::SESSION_PATTERN, $key) === 1;
     }
@@ -33,7 +33,7 @@ class Session implements SessionInterface
     public function set(string $key, mixed $value): void
     {
         try {
-            if (!$this->isValidSessionKey($key)) {
+            if (!$this->isValidKey($key)) {
                 throw new SessionException("Invalid key given. Argument for \$key: $key.");
             }
 
@@ -49,7 +49,7 @@ class Session implements SessionInterface
     public function setArr(string $key, mixed $value): void
     {
         try {
-            if (!$this->isValidSessionKey($key)) {
+            if (!$this->isValidKey($key)) {
                 throw new SessionException("Invalid key given. Argument for \$key: $key.");
             }
 
@@ -76,7 +76,7 @@ class Session implements SessionInterface
      */
     public function delete(string $key): bool
     {
-        if (!$this->isValidSessionKey($key)) {
+        if (!$this->isValidKey($key)) {
             throw new SessionException("Invalid key given. Argument for \$key: $key.");
         }
 
@@ -100,7 +100,7 @@ class Session implements SessionInterface
      */
     public function flush(string $key, mixed $value): mixed
     {
-        if (!$this->isValidSessionKey($key)) {
+        if (!$this->isValidKey($key)) {
             throw new SessionException("Invalid key given. Argument for \$key: $key.");
         }
 
@@ -116,7 +116,7 @@ class Session implements SessionInterface
      */
     public function has(string $key): bool
     {
-        if (!$this->isValidSessionKey($key)) {
+        if (!$this->isValidKey($key)) {
             throw new SessionException("Invalid key given. Argument for \$key: $key.");
         }
 

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Codebulous\SonorosoCore\Session;
 
 use Codebulous\SonorosoCore\Base\AbstractBaseFactory;
+use Codebulous\SonorosoCore\Session\Exception\SessionException;
 use Codebulous\SonorosoCore\Session\Exception\SessionStorageInvalidArgumentException;
 use Codebulous\SonorosoCore\Session\SessionInterface;
 use Codebulous\SonorosoCore\Session\Storage\SessionStorageInterface;
@@ -15,10 +16,14 @@ class SessionFactory extends AbstractBaseFactory
      * @inheritDoc
      *
      * @return SessionInterface|SessionInterface[]
-     * @throws SessionStorageInvalidArgumentException
+     * @throws SessionException|SessionStorageInvalidArgumentException
      */
     public function create(): SessionInterface|array
     {
+        if (!$this->ready()) {
+            throw new SessionException("The Dependencies property is empty.");
+        }
+
         $instances = [];
 
         for ($i = 0; $i < $this->times; $i++) {
