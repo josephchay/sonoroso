@@ -1,9 +1,8 @@
 <?php
 
-namespace Codebulous\SonorosoCore\Database;
+namespace Codebulous\SonorosoCore\Database\Connection;
 
-use Codebulous\SonorosoCore\Database\DatabaseConnectionInterface;
-use Codebulous\SonorosoCore\Database\Exception\DatabaseConnectionException;
+use Codebulous\SonorosoCore\Database\Connection\Exception\DatabaseConnectionException;
 use PDO;
 
 class DatabaseConnection implements DatabaseConnectionInterface

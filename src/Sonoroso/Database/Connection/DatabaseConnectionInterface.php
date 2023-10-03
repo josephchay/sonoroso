@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Codebulous\SonorosoCore\Database;
+namespace Codebulous\SonorosoCore\Database\Connection;
 
 use PDO;
 
