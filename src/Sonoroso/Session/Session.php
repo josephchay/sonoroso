@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Codebulous\SonorosoCore\Session;
+namespace SonorosoCore\Session;
 
-use Codebulous\SonorosoCore\Session\Exception\SessionException;
-use Codebulous\SonorosoCore\Session\Exception\SessionInvalidArgumentException;
-use Codebulous\SonorosoCore\Session\Storage\SessionStorageInterface;
+use SonorosoCore\Session\Exception\SessionException;
+use SonorosoCore\Session\Exception\SessionInvalidArgumentException;
+use SonorosoCore\Session\Storage\SessionStorageInterface;
 
 class Session implements SessionInterface
 {

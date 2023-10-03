@@ -1,6 +1,6 @@
 <?php
 
-namespace Codebulous\SonorosoCore\Database;
+namespace SonorosoCore\Database;
 
 class Database
 {

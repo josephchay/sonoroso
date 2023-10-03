@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Codebulous\SonorosoCore\Session\Storage;
+namespace SonorosoCore\Session\Storage;
 
 abstract class AbstractSessionStorage implements SessionStorageInterface
 {

@@ -1,6 +1,6 @@
 <?php
 
-namespace Codebulous\SonorosoCore\Flash\Enum;
+namespace SonorosoCore\Flash\Enum;
 
 enum FlashStatus: string
 {

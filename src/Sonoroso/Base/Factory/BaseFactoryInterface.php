@@ -1,6 +1,6 @@
 <?php
 
-namespace Codebulous\SonorosoCore\Base\Factory;
+namespace SonorosoCore\Base\Factory;
 
 interface BaseFactoryInterface
 {

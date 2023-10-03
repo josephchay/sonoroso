@@ -13,12 +13,12 @@
     },
     "autoload": {
         "psr-4": {
-            "Codebulous\\SonorosoCore\\": "src/Sonoroso"
+            "SonorosoCore\\": "src/Sonoroso"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Codebulous\\SonorosoCore\\Tests\\": "tests/"
+            "SonorosoCore\\Tests\\": "tests/"
         }
     },
     "authors": [
@@ -38,6 +38,7 @@
         "ext-curl": "*",
         "ext-simplexml": "*",
         "symfony/yaml": "^6.3",
-        "symfony/http-foundation": "^6.3"
+        "symfony/http-foundation": "^6.3",
+        "twig/twig": "^3.7"
     }
 }

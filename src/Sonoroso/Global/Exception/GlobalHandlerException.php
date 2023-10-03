@@ -1,8 +1,8 @@
 <?php
 
-namespace Codebulous\SonorosoCore\Global\Exception;
+namespace SonorosoCore\Global\Exception;
 
-use Codebulous\SonorosoCore\Base\Exception\BaseException;
+use SonorosoCore\Base\Exception\BaseException;
 
 class GlobalHandlerException extends BaseException
 {

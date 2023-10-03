@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Codebulous\SonorosoCore\Session\Exception;
+namespace SonorosoCore\Session\Exception;
 
 class SessionInvalidArgumentException extends \InvalidArgumentException
 {

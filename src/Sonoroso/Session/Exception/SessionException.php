@@ -1,6 +1,6 @@
 <?php
 
-namespace Codebulous\SonorosoCore\Session\Exception;
+namespace SonorosoCore\Session\Exception;
 
 class SessionException extends \Exception
 {

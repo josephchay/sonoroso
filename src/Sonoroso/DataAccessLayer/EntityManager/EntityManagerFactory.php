@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Codebulous\SonorosoCore\DataAccessLayer\EntityManager;
+namespace SonorosoCore\DataAccessLayer\EntityManager;
 
-use Codebulous\SonorosoCore\Base\Factory\BaseAbstractFactory;
-use Codebulous\SonorosoCore\DataAccessLayer\EntityManager\Exception\CrudException;
-use Codebulous\SonorosoCore\DataAccessLayer\EntityManager\Exception\EntityManagerException;
+use SonorosoCore\Base\Factory\BaseAbstractFactory;
+use SonorosoCore\DataAccessLayer\EntityManager\Exception\CrudException;
+use SonorosoCore\DataAccessLayer\EntityManager\Exception\EntityManagerException;
 
 class EntityManagerFactory extends BaseAbstractFactory
 {

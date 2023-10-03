@@ -1,6 +1,6 @@
 <?php
 
-namespace Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder;
+namespace SonorosoCore\DataAccessLayer\QueryBuilder;
 
 class QueryBuilderInvalidArgumentException extends \InvalidArgumentException
 {

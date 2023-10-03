@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Codebulous\SonorosoCore\Session;
+namespace SonorosoCore\Session;
 
-use Codebulous\SonorosoCore\Global\GlobalHandler;
-use Codebulous\SonorosoCore\Session\Storage\NativeSessionStorage;
+use SonorosoCore\Global\GlobalHandler;
+use SonorosoCore\Session\Storage\NativeSessionStorage;
 
 class SessionManager
 {
