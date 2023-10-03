@@ -6,6 +6,7 @@ namespace Codebulous\SonorosoCore\DataAccessLayer\EntityManager;
 
 use Codebulous\SonorosoCore\Base\Factory\AbstractBaseFactory;
 use Codebulous\SonorosoCore\DataAccessLayer\EntityManager\Exception\CrudException;
+use Codebulous\SonorosoCore\DataAccessLayer\EntityManager\Exception\EntityManagerException;
 
 class EntityManagerFactory extends AbstractBaseFactory
 {
@@ -13,10 +14,14 @@ class EntityManagerFactory extends AbstractBaseFactory
      * @inheritDoc
      *
      * @return EntityManagerInterface|EntityManagerInterface[]
-     * @throws CrudException
+     * @throws EntityManagerException|CrudException
      */
     public function create(): EntityManagerInterface|array
     {
+        if (!$this->ready()) {
+            throw new EntityManagerException("The Dependencies property is empty.");
+        }
+
         $instances = [];
 
         for ($i = 0; $i < $this->times; $i++) {

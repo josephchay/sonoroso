@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Codebulous\SonorosoCore\Base\Factory;
 
-abstract class AbstractBaseFactory implements BaseFactoryInterface
+abstract class BaseAbstractFactory implements BaseFactoryInterface
 {
     /**
      * Stores the dependencies required for creation
@@ -50,5 +50,15 @@ abstract class AbstractBaseFactory implements BaseFactoryInterface
         $this->times = $count;
 
         return $this;
+    }
+
+    /**
+     * Optional. Validates if the dependencies property is not empty.
+     *
+     * @return bool
+     */
+    protected function ready(): bool
+    {
+        return $this->dependencies !== [];
     }
 }

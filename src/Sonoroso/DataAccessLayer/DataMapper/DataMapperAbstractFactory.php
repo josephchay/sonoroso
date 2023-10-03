@@ -17,6 +17,10 @@ class DataMapperFactory extends AbstractBaseFactory
      */
     public function create(): DataMapperInterface|array
     {
+        if (!$this->ready()) {
+            throw new DataMapperException("The Dependencies property is empty.");
+        }
+
         $instances = [];
 
         for ($i = 0; $i < $this->times; $i++) {
