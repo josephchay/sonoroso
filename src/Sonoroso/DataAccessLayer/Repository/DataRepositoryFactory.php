@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Codebulous\SonorosoCore\DataAccessLayer\DataRepository;
+namespace SonorosoCore\DataAccessLayer\Repository;
 
-use Codebulous\SonorosoCore\Base\Factory\BaseAbstractFactory;
-use Codebulous\SonorosoCore\DataAccessLayer\DataRepository\Exception\DataRepositoryException;
+use SonorosoCore\Base\Factory\BaseAbstractFactory;
+use SonorosoCore\DataAccessLayer\Repository\Exception\DataRepositoryException;
 
 class DataRepositoryFactory extends BaseAbstractFactory
 {
     /**
      * @inheritDoc
      *
-     * @return DataRepositorable|DataRepositorable[]
+     * @return DataRepositoryInterface|DataRepositoryInterface[]
      * @throws DataRepositoryException
      */
-    public function create(): DataRepositorable|array
+    public function create(): DataRepositoryInterface|array
     {
         if (!$this->ready()) {
             throw new DataRepositoryException("The Dependencies property is empty.");
@@ -26,7 +26,7 @@ class DataRepositoryFactory extends BaseAbstractFactory
         for ($i = 0; $i < $this->times; $i++) {
             $dataRepositoryObject = new $this->dependencies['dataRepositoryClass']();
 
-            if (!$dataRepositoryObject instanceof DataRepositorable) {
+            if (!$dataRepositoryObject instanceof DataRepositoryInterface) {
                 throw new DataRepositoryException("Invalid data repository object.");
             }
 

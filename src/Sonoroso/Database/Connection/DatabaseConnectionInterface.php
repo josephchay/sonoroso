@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Codebulous\SonorosoCore\Database\Connection;
+namespace SonorosoCore\Database\Connection;
 
 use PDO;
 
-interface DatabaseConnectionable
+interface DatabaseConnectionInterface
 {
     /**
      * Create a new database connection

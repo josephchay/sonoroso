@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Codebulous\SonorosoCore\DataAccessLayer\DataMapper;
+namespace SonorosoCore\DataAccessLayer\Mapper;
 
-interface DataMapperable
+interface DataMapperInterface
 {
     /**
      * Prepare the query string
      *
      * @param string $sqlQuery
-     * @return DataMapperable|bool
+     * @return DataMapperInterface|bool
      */
     public function prepare(
         string $sqlQuery,
-    ): DataMapperable|bool;
+    ): DataMapperInterface|bool;
 
     /**
      * Explicit data type for the parameter using the PDO::PARAM_* constants.
@@ -31,12 +31,12 @@ interface DataMapperable
      *
      * @param array $fields
      * @param bool $isSearch
-     * @return DataMapper
+     * @return DataDataMapper
      */
     public function bindParams(
         array $fields,
         bool $isSearch = false,
-    ): DataMapper;
+    ): DataDataMapper;
 
     /**
      * Retrieves the number of rows recently affected

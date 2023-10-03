@@ -8,7 +8,7 @@ use SonorosoCore\Session\Exception\SessionException;
 use SonorosoCore\Session\Exception\SessionInvalidArgumentException;
 use SonorosoCore\Session\Storage\SessionStorageInterface;
 
-class Session implements Sessionable
+class Session implements SessionInterface
 {
     protected const SESSION_PATTERN = '/^[a-zA-Z0-9_\.]{1,64}$/';
 

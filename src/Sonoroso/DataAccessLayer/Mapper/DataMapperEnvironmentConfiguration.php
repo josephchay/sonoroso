@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace SonorosoCore\DataAccessLayer\Mapper;
 
-use SonorosoCore\DataAccessLayer\Mapper\MapperInvalidArgumentException;
+use SonorosoCore\DataAccessLayer\Mapper\DataMapperInvalidArgumentException;
 
-class MapperEnvironmentConfiguration
+class DataMapperEnvironmentConfiguration
 {
     /**
      * Class constructor
@@ -45,11 +45,11 @@ class MapperEnvironmentConfiguration
     private function isValidCredentials(string $driver): void
     {
         if (empty($driver)) {
-            throw new MapperInvalidArgumentException('Argument is empty');
+            throw new DataMapperInvalidArgumentException('Argument is empty');
         }
 
         if (!in_array($driver, array_keys($this->credentials[$driver]))) {
-            throw new MapperInvalidArgumentException("Invalid or unsupported driver. Argument given: $driver");
+            throw new DataMapperInvalidArgumentException("Invalid or unsupported driver. Argument given: $driver");
         }
     }
 }

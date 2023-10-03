@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Codebulous\SonorosoCore\Router;
+namespace SonorosoCore\Router;
 
 /**
  * Interface for Router Class
  */
-interface Routerable
+interface RouterInterface
 {
     /**
      * Add a route to the routing table

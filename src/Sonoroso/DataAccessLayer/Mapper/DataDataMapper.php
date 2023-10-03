@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace SonorosoCore\DataAccessLayer\Mapper;
 
 use SonorosoCore\Database\Connection\DatabaseConnectionInterface;
-use SonorosoCore\DataAccessLayer\Mapper\MapperInterface;
-use SonorosoCore\DataAccessLayer\Mapper\Exception\MapperException;
+use SonorosoCore\DataAccessLayer\Mapper\DataMapperInterface;
+use SonorosoCore\DataAccessLayer\Mapper\Exception\DataMapperException;
 
-class Mapper implements MapperInterface
+class DataDataMapper implements DataMapperInterface
 {
     private \PDOStatement $stmt;
 
@@ -19,9 +19,9 @@ class Mapper implements MapperInterface
 
     /**
      * @param string $sqlQuery
-     * @return \SonorosoCore\DataAccessLayer\Mapper\MapperInterface|bool
+     * @return \SonorosoCore\DataAccessLayer\Mapper\DataMapperInterface|bool
      */
-    public function prepare(string $sqlQuery): MapperInterface|bool
+    public function prepare(string $sqlQuery): DataMapperInterface|bool
     {
         if (!empty($sqlQuery)) {
             $this->stmt = $this->dbh->open()->prepare($sqlQuery);
@@ -44,7 +44,7 @@ class Mapper implements MapperInterface
                 is_null($value) => \PDO::PARAM_NULL,
                 default => \PDO::PARAM_STR,
             };
-        } catch (MapperException $exception) {
+        } catch (DataMapperException $exception) {
             throw $exception;
         }
     }
@@ -54,7 +54,7 @@ class Mapper implements MapperInterface
      *
      * @param array $fields
      * @return \PDOStatement
-     * @throws MapperException
+     * @throws DataMapperException
      */
     protected function bindValues(array $fields): \PDOStatement
     {
@@ -68,7 +68,7 @@ class Mapper implements MapperInterface
     /**
      * @param array $fields
      * @return \PDOStatement
-     * @throws MapperException
+     * @throws DataMapperException
      */
     private function bindSearchValues(array $fields): \PDOStatement
     {
@@ -82,7 +82,7 @@ class Mapper implements MapperInterface
     /**
      * @inheritDoc
      */
-    public function bindParams(array $fields, bool $isSearch = false): Mapper
+    public function bindParams(array $fields, bool $isSearch = false): DataDataMapper
     {
         $type = ($isSearch === false) ? $this->bindValues($fields) : $this->bindSearchValues($fields);
 

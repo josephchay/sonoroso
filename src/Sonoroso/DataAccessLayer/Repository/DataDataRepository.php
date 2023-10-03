@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace SonorosoCore\DataAccessLayer\Repository;
 
-use SonorosoCore\DataAccessLayer\Repository\RepositoryInterface;
+use SonorosoCore\DataAccessLayer\Repository\DataRepositoryInterface;
 use SonorosoCore\DataAccessLayer\EntityManager\EntityManagerInterface;
 
-class Repository implements RepositoryInterface
+class DataDataRepository implements DataRepositoryInterface
 {
     public function __construct(protected EntityManagerInterface $em)
     {
@@ -144,7 +144,7 @@ class Repository implements RepositoryInterface
     /**
      * @inheritDoc
      */
-    public function findAndReturn(int $id, array $selectors = []): RepositoryInterface
+    public function findAndReturn(int $id, array $selectors = []): DataRepositoryInterface
     {
         // TODO: Implement findAndReturn() method.
     }

@@ -2,7 +2,7 @@
 
 namespace SonorosoCore\DataAccessLayer\Mapper;
 
-class MapperInvalidArgumentException extends \InvalidArgumentException
+class DataMapperInvalidArgumentException extends \InvalidArgumentException
 {
 
     /**

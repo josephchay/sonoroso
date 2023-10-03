@@ -13,10 +13,10 @@ class EntityManagerFactory extends BaseAbstractFactory
     /**
      * @inheritDoc
      *
-     * @return EntityManagerable|EntityManagerable[]
+     * @return EntityManagerInterface|EntityManagerInterface[]
      * @throws EntityManagerException|CrudException
      */
-    public function create(): EntityManagerable|array
+    public function create(): EntityManagerInterface|array
     {
         if (!$this->ready()) {
             throw new EntityManagerException("The Dependencies property is empty.");
@@ -33,7 +33,7 @@ class EntityManagerFactory extends BaseAbstractFactory
                 $this->dependencies['options'],
             );
 
-            if (!$crudObject instanceof Crudable) {
+            if (!$crudObject instanceof CrudInterface) {
                 throw new CrudException("Invalid Crud object.");
             }
 

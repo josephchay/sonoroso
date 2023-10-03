@@ -2,13 +2,8 @@
 
 namespace SonorosoCore\DataAccessLayer\QueryBuilder;
 
-<<<<<<< Updated upstream
-use Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder\QueryBuilderInterface;
-use Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder\QueryBuilderInvalidArgumentException;
-=======
 use SonorosoCore\DataAccessLayer\QueryBuilder\QueryBuilderInterface;
 use SonorosoCore\DataAccessLayer\QueryBuilder\QueryBuilderInvalidArgumentException;
->>>>>>> Stashed changes
 
 class QueryBuilder implements QueryBuilderInterface
 {

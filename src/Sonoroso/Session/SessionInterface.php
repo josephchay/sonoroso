@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Codebulous\SonorosoCore\Session;
+namespace SonorosoCore\Session;
 
-interface Sessionable
+interface SessionInterface
 {
     /**
      * @param string $key

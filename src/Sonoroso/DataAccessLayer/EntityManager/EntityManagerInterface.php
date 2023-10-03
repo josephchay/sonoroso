@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Codebulous\SonorosoCore\DataAccessLayer\EntityManager;
+namespace SonorosoCore\DataAccessLayer\EntityManager;
 
-interface EntityManagerable
+interface EntityManagerInterface
 {
     /**
      * Retrieve the Crud object which will expose all the method within the Crud Class

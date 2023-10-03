@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Codebulous\SonorosoCore\Flash;
+namespace SonorosoCore\Flash;
 
-use Codebulous\SonorosoCore\Flash\Enum\FlashStatus;
+use SonorosoCore\Flash\Enum\FlashStatus;
 
-interface Flashable
+interface FlashInterface
 {
     /**
      * Adds a flash message to the session

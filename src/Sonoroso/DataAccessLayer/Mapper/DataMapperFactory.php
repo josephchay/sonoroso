@@ -3,21 +3,21 @@
 namespace SonorosoCore\DataAccessLayer\Mapper;
 
 use SonorosoCore\Base\Factory\BaseAbstractFactory;
-use SonorosoCore\DataAccessLayer\Mapper\Exception\MapperException;
+use SonorosoCore\DataAccessLayer\Mapper\Exception\DataMapperException;
 use SonorosoCore\Database\Connection\DatabaseConnectionInterface;
 
-class MapperFactory extends BaseAbstractFactory
+class DataMapperFactory extends BaseAbstractFactory
 {
     /**
      * @inheritDoc
      *
-     * @return MapperInterface|MapperInterface[]
-     * @throws MapperException
+     * @return DataMapperInterface|DataMapperInterface[]
+     * @throws DataMapperException
      */
-    public function create(): MapperInterface|array
+    public function create(): DataMapperInterface|array
     {
         if (!$this->ready()) {
-            throw new MapperException("The Dependencies property is empty.");
+            throw new DataMapperException("The Dependencies property is empty.");
         }
 
         $instances = [];
@@ -27,10 +27,10 @@ class MapperFactory extends BaseAbstractFactory
 
             $databaseConnectionObject = new $this->dependencies['databaseConnectionClass']($credentials);
             if (!$databaseConnectionObject instanceof DatabaseConnectionInterface) {
-                throw new MapperException("Invalid database connection object.");
+                throw new DataMapperException("Invalid database connection object.");
             }
 
-            $instances[] = new Mapper($databaseConnectionObject);
+            $instances[] = new DataDataMapper($databaseConnectionObject);
         }
 
         return $this->times === 1 ? $instances[0] : $instances;

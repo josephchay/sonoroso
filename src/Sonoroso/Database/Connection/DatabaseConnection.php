@@ -5,7 +5,7 @@ namespace SonorosoCore\Database\Connection;
 use SonorosoCore\Database\Connection\Exception\DatabaseConnectionException;
 use PDO;
 
-class DatabaseConnection implements DatabaseConnectionable
+class DatabaseConnection implements DatabaseConnectionInterface
 {
     /**
      * @var PDO
