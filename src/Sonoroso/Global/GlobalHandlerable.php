@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Codebulous\SonorosoCore\Global;
 
-interface GlobalHandlerInterface
+interface GlobalHandlerable
 {
     /**
      * Stores the new global key and the provided value to it.

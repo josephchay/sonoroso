@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Codebulous\SonorosoCore\DataAccessLayer\EntityManager;
 
-interface CrudInterface
+interface Crudable
 {
     /**
      * Retrieve the database table name

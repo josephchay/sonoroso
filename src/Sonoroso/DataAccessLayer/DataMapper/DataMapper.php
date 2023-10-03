@@ -4,24 +4,24 @@ declare(strict_types=1);
 
 namespace Codebulous\SonorosoCore\DataAccessLayer\DataMapper;
 
-use Codebulous\SonorosoCore\Database\Connection\DatabaseConnectionInterface;
-use Codebulous\SonorosoCore\DataAccessLayer\DataMapper\DataMapperInterface;
+use Codebulous\SonorosoCore\Database\Connection\DatabaseConnectionable;
+use Codebulous\SonorosoCore\DataAccessLayer\DataMapper\DataMapperable;
 use Codebulous\SonorosoCore\DataAccessLayer\DataMapper\Exception\DataMapperException;
 
-class DataMapper implements DataMapperInterface
+class DataMapper implements DataMapperable
 {
     private \PDOStatement $stmt;
 
-    public function __construct(private DatabaseConnectionInterface $dbh)
+    public function __construct(private DatabaseConnectionable $dbh)
     {
 
     }
 
     /**
      * @param string $sqlQuery
-     * @return \Codebulous\SonorosoCore\DataAccessLayer\DataMapper\DataMapperInterface|bool
+     * @return \Codebulous\SonorosoCore\DataAccessLayer\DataMapper\DataMapperable|bool
      */
-    public function prepare(string $sqlQuery): DataMapperInterface|bool
+    public function prepare(string $sqlQuery): DataMapperable|bool
     {
         if (!empty($sqlQuery)) {
             $this->stmt = $this->dbh->open()->prepare($sqlQuery);

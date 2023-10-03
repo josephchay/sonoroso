@@ -18,7 +18,7 @@ class SessionManager
         return $this;
     }
 
-    public function initialize(): SessionInterface
+    public function initialize(): Sessionable
     {
         $session = SessionFactory::create('sonoroso', NativeSessionStorage::class, []);
 

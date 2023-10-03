@@ -6,7 +6,7 @@ namespace Codebulous\SonorosoCore\Database\Connection;
 
 use PDO;
 
-interface DatabaseConnectionInterface
+interface DatabaseConnectionable
 {
     /**
      * Create a new database connection

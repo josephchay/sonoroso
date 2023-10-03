@@ -6,14 +6,14 @@ namespace Codebulous\SonorosoCore\Base\Model;
 
 use Codebulous\SonorosoCore\DataAccessLayer\DataRepository\DataRepository;
 use Codebulous\SonorosoCore\DataAccessLayer\DataRepository\DataRepositoryAbstractFactory;
-use Codebulous\SonorosoCore\DataAccessLayer\DataRepository\DataRepositoryInterface;
+use Codebulous\SonorosoCore\DataAccessLayer\DataRepository\DataRepositorable;
 
 class BaseModel
 {
     /**
-     * @var DataRepositoryInterface|DataRepositoryInterface[]
+     * @var DataRepositorable|DataRepositorable[]
      */
-    private DataRepositoryInterface|array $repository;
+    private DataRepositorable|array $repository;
 
     /**
      * @param string $tableName
@@ -36,9 +36,9 @@ class BaseModel
     }
 
     /**
-     * @return DataRepositoryInterface|DataRepositoryInterface[]
+     * @return DataRepositorable|DataRepositorable[]
      */
-    public function getRepo(): DataRepositoryInterface|array
+    public function getRepo(): DataRepositorable|array
     {
         return $this->repository;
     }

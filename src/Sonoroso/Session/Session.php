@@ -8,7 +8,7 @@ use Codebulous\SonorosoCore\Session\Exception\SessionException;
 use Codebulous\SonorosoCore\Session\Exception\SessionInvalidArgumentException;
 use Codebulous\SonorosoCore\Session\Storage\SessionStorageInterface;
 
-class Session implements SessionInterface
+class Session implements Sessionable
 {
     protected const SESSION_PATTERN = '/^[a-zA-Z0-9_\.]{1,64}$/';
 

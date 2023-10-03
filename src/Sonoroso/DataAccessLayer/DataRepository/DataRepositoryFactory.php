@@ -12,10 +12,10 @@ class DataRepositoryFactory extends BaseAbstractFactory
     /**
      * @inheritDoc
      *
-     * @return DataRepositoryInterface|DataRepositoryInterface[]
+     * @return DataRepositorable|DataRepositorable[]
      * @throws DataRepositoryException
      */
-    public function create(): DataRepositoryInterface|array
+    public function create(): DataRepositorable|array
     {
         if (!$this->ready()) {
             throw new DataRepositoryException("The Dependencies property is empty.");
@@ -26,7 +26,7 @@ class DataRepositoryFactory extends BaseAbstractFactory
         for ($i = 0; $i < $this->times; $i++) {
             $dataRepositoryObject = new $this->dependencies['dataRepositoryClass']();
 
-            if (!$dataRepositoryObject instanceof DataRepositoryInterface) {
+            if (!$dataRepositoryObject instanceof DataRepositorable) {
                 throw new DataRepositoryException("Invalid data repository object.");
             }
 

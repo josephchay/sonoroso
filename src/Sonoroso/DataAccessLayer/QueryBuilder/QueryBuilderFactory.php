@@ -12,10 +12,10 @@ class QueryBuilderFactory extends BaseAbstractFactory
     /**
      * @inheritDoc
      *
-     * @return QueryBuilderInterface|QueryBuilderInterface[]
+     * @return QueryBuilderable|QueryBuilderable[]
      * @throws QueryBuilderException
      */
-    public function create(): QueryBuilderInterface|array
+    public function create(): QueryBuilderable|array
     {
         if (!$this->ready()) {
             throw new QueryBuilderException("The Dependencies property is empty.");
@@ -26,7 +26,7 @@ class QueryBuilderFactory extends BaseAbstractFactory
         for ($i = 0; $i < $this->times; $i++) {
             $queryBuilderObject = new $this->dependencies['queryBuilderClass']();
 
-            if (!$queryBuilderObject instanceof QueryBuilderInterface) {
+            if (!$queryBuilderObject instanceof QueryBuilderable) {
                 throw new QueryBuilderException("Invalid query builder object.");
             }
 

@@ -7,7 +7,7 @@ namespace Codebulous\SonorosoCore\Router;
 /**
  * Interface for Router Class
  */
-interface RouterInterface
+interface Routerable
 {
     /**
      * Add a route to the routing table

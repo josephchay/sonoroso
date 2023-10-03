@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace Codebulous\SonorosoCore\Global;
 
 use Codebulous\SonorosoCore\Global\Exception\GlobalHandlerException;
-use Codebulous\SonorosoCore\Global\GlobalHandlerInterface;
+use Codebulous\SonorosoCore\Global\GlobalHandlerable;
 
-class GlobalHandler implements GlobalHandlerInterface
+class GlobalHandler implements GlobalHandlerable
 {
     /**
      * @inheritDoc

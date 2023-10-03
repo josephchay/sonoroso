@@ -2,10 +2,10 @@
 
 namespace Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder;
 
-use Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder\QueryBuilderInterface;
+use Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder\QueryBuilderable;
 use Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder\QueryBuilderInvalidArgumentException;
 
-class QueryBuilder implements QueryBuilderInterface
+class QueryBuilder implements QueryBuilderable
 {
     protected array $key;
 
@@ -40,7 +40,7 @@ class QueryBuilder implements QueryBuilderInterface
     {
     }
 
-    public function build(array $args = []): QueryBuilderInterface
+    public function build(array $args = []): QueryBuilderable
     {
         if (empty($args)) {
             throw new QueryBuilderInvalidArgumentException();

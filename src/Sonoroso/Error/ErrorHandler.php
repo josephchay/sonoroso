@@ -15,7 +15,7 @@ class ErrorHandler
         throw new \ErrorException($message, $code, $severity, $file, $line);
     }
 
-    public static function handleException($exception)
+    public static function handleException($exception): void
     {
         $code = $exception->getCode();
 

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder;
 
-interface QueryBuilderInterface
+interface QueryBuilderable
 {
     public function select(): string|bool;
 

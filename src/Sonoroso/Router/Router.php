@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Codebulous\SonorosoCore\Router;
 
-use Codebulous\SonorosoCore\Router\RouterInterface;
+use Codebulous\SonorosoCore\Router\Routerable;
 use Codebulous\SonorosoCore\Router\Exception\RouterException;
 use Codebulous\SonorosoCore\Router\Exception\RouterBadMethodCallException;
 use Codebulous\SonorosoCore\Utility\Str;
@@ -12,7 +12,7 @@ use Codebulous\SonorosoCore\Utility\Str;
 /**
  *
  */
-class Router implements RouterInterface
+class Router implements Routerable
 {
     /**
      * Array of route from the routing table

@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Codebulous\SonorosoCore\DataAccessLayer\EntityManager;
 
-use Codebulous\SonorosoCore\DataAccessLayer\EntityManager\EntityManagerInterface;
-use Codebulous\SonorosoCore\DataAccessLayer\EntityManager\CrudInterface;
+use Codebulous\SonorosoCore\DataAccessLayer\EntityManager\EntityManagerable;
+use Codebulous\SonorosoCore\DataAccessLayer\EntityManager\Crudable;
 
-class EntityManager implements EntityManagerInterface
+class EntityManager implements EntityManagerable
 {
-    public function __construct(protected CrudInterface $crud)
+    public function __construct(protected Crudable $crud)
     {
 
     }

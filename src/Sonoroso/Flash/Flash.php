@@ -7,7 +7,7 @@ namespace Codebulous\SonorosoCore\Flash;
 use Codebulous\SonorosoCore\Flash\Enum\FlashStatus;
 use Codebulous\SonorosoCore\Global\GlobalHandler;
 
-class Flash implements FlashInterface
+class Flash implements Flashable
 {
     protected const FLASH_KEY = 'flash_messages';
 

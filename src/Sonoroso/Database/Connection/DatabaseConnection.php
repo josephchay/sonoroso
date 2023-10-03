@@ -5,7 +5,7 @@ namespace Codebulous\SonorosoCore\Database\Connection;
 use Codebulous\SonorosoCore\Database\Connection\Exception\DatabaseConnectionException;
 use PDO;
 
-class DatabaseConnection implements DatabaseConnectionInterface
+class DatabaseConnection implements DatabaseConnectionable
 {
     /**
      * @var PDO

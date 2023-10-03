@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Codebulous\SonorosoCore\DataAccessLayer\DataRepository;
 
-interface DataRepositoryInterface
+interface DataRepositorable
 {
     /**
      * @param int $id
@@ -96,10 +96,10 @@ interface DataRepositoryInterface
     /**
      * @param int $id
      * @param array $selectors
-     * @return DataRepositoryInterface
+     * @return DataRepositorable
      */
     public function findAndReturn(
         int $id,
         array $selectors = [],
-    ): DataRepositoryInterface;
+    ): DataRepositorable;
 }

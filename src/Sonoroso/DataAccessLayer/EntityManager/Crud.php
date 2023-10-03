@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Codebulous\SonorosoCore\DataAccessLayer\EntityManager;
 
-use Codebulous\SonorosoCore\DataAccessLayer\EntityManager\CrudInterface;
+use Codebulous\SonorosoCore\DataAccessLayer\EntityManager\Crudable;
 use Codebulous\SonorosoCore\DataAccessLayer\DataMapper\DataMapper;
 use Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder\QueryBuilder;
 
-class Crud implements CrudInterface
+class Crud implements Crudable
 {
     public function __construct(
         protected DataMapper $dataMapper,

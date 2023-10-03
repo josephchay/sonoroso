@@ -6,7 +6,7 @@ namespace Codebulous\SonorosoCore\Flash;
 
 use Codebulous\SonorosoCore\Flash\Enum\FlashStatus;
 
-interface FlashInterface
+interface Flashable
 {
     /**
      * Adds a flash message to the session

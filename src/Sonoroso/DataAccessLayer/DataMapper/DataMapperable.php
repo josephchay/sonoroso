@@ -4,17 +4,17 @@ declare(strict_types=1);
 
 namespace Codebulous\SonorosoCore\DataAccessLayer\DataMapper;
 
-interface DataMapperInterface
+interface DataMapperable
 {
     /**
      * Prepare the query string
      *
      * @param string $sqlQuery
-     * @return DataMapperInterface|bool
+     * @return DataMapperable|bool
      */
     public function prepare(
         string $sqlQuery,
-    ): DataMapperInterface|bool;
+    ): DataMapperable|bool;
 
     /**
      * Explicit data type for the parameter using the PDO::PARAM_* constants.

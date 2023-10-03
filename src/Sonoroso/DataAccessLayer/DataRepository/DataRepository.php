@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Codebulous\SonorosoCore\DataAccessLayer\DataRepository;
 
-use Codebulous\SonorosoCore\DataAccessLayer\DataRepository\DataRepositoryInterface;
-use Codebulous\SonorosoCore\DataAccessLayer\EntityManager\EntityManagerInterface;
+use Codebulous\SonorosoCore\DataAccessLayer\DataRepository\DataRepositorable;
+use Codebulous\SonorosoCore\DataAccessLayer\EntityManager\EntityManagerable;
 
-class DataRepository implements DataRepositoryInterface
+class DataRepository implements DataRepositorable
 {
-    public function __construct(protected EntityManagerInterface $em)
+    public function __construct(protected EntityManagerable $em)
     {
     }
 
@@ -144,7 +144,7 @@ class DataRepository implements DataRepositoryInterface
     /**
      * @inheritDoc
      */
-    public function findAndReturn(int $id, array $selectors = []): DataRepositoryInterface
+    public function findAndReturn(int $id, array $selectors = []): DataRepositorable
     {
         // TODO: Implement findAndReturn() method.
     }

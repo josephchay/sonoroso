@@ -8,7 +8,7 @@ use Codebulous\SonorosoCore\DataAccessLayer\DataMapper\DataMapperEnvironmentConf
 use Codebulous\SonorosoCore\DataAccessLayer\DataMapper\DataMapperFactory;
 use Codebulous\SonorosoCore\DataAccessLayer\EntityManager\Crud;
 use Codebulous\SonorosoCore\DataAccessLayer\EntityManager\EntityManagerFactory;
-use Codebulous\SonorosoCore\DataAccessLayer\EntityManager\EntityManagerInterface;
+use Codebulous\SonorosoCore\DataAccessLayer\EntityManager\EntityManagerable;
 use Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder\QueryBuilder;
 use Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder\QueryBuilderFactory;
 use Codebulous\SonorosoCore\DatabaseConnection\DatabaseConnection;
@@ -24,7 +24,7 @@ class DataAccessLayerManager
     {
     }
 
-    public function initialize(): EntityManagerInterface
+    public function initialize(): EntityManagerable
     {
         $dataMapper = DataMapperFactory::new()
                                         ->with([
