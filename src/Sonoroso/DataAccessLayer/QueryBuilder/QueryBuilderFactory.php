@@ -7,7 +7,7 @@ namespace Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder;
 use Codebulous\SonorosoCore\Base\Factory\BaseAbstractFactory;
 use Codebulous\SonorosoCore\DataAccessLayer\QueryBuilder\Exception\QueryBuilderException;
 
-class QueryBuilderFactory extends AbstractBaseFactory
+class QueryBuilderFactory extends BaseAbstractFactory
 {
     /**
      * @inheritDoc

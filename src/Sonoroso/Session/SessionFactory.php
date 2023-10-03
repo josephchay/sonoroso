@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace Codebulous\SonorosoCore\Session;
 
-use Codebulous\SonorosoCore\Base\AbstractBaseFactory;
+use Codebulous\SonorosoCore\Base\Factory\BaseAbstractFactory;
 use Codebulous\SonorosoCore\Session\Exception\SessionException;
 use Codebulous\SonorosoCore\Session\Exception\SessionStorageInvalidArgumentException;
 use Codebulous\SonorosoCore\Session\SessionInterface;
 use Codebulous\SonorosoCore\Session\Storage\SessionStorageInterface;
 
-class SessionFactory extends AbstractBaseFactory
+class SessionFactory extends BaseAbstractFactory
 {
     /**
      * @inheritDoc

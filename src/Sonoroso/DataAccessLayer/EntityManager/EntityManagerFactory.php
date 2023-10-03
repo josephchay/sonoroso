@@ -8,7 +8,7 @@ use Codebulous\SonorosoCore\Base\Factory\BaseAbstractFactory;
 use Codebulous\SonorosoCore\DataAccessLayer\EntityManager\Exception\CrudException;
 use Codebulous\SonorosoCore\DataAccessLayer\EntityManager\Exception\EntityManagerException;
 
-class EntityManagerFactory extends AbstractBaseFactory
+class EntityManagerFactory extends BaseAbstractFactory
 {
     /**
      * @inheritDoc
